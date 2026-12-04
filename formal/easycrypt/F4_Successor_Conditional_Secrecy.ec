@@ -8,6 +8,8 @@ require import F4_External_FreshQ_Criterion.
    explicit premises: the native Product trace does not establish them merely
    by executing E2 and E3. In particular, ff_fresh_update_path and
    ff_target_is_recipient are still source-to-model/secret-source obligations.
+   The conjunctive conclusion does not itself identify P.real with the
+   selected native Q3 exporter: that game correspondence is an open premise.
    The frozen v1.0 challenger is unchanged and still rejects all challenges
    following a successful disclosure. *)
 
