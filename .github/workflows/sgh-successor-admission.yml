@@ -7,6 +7,7 @@ on:
     paths:
       - formal/easycrypt/F4_Successor_Admission.ec
       - formal/easycrypt/F4_Successor_Conditional_Secrecy.ec
+      - formal/easycrypt/F4_Successor_Epoch_Binding.ec
       - .github/workflows/sgh-successor-admission.yml
   workflow_dispatch:
 
@@ -70,3 +71,4 @@ jobs:
           test -s F4_Successor_Admission.ec
           easycrypt F4_Successor_Admission.ec
           easycrypt F4_Successor_Conditional_Secrecy.ec
+          easycrypt F4_Successor_Epoch_Binding.ec
