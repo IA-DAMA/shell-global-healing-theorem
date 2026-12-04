@@ -76,3 +76,24 @@ proof.
   rewrite /f4_successor_epoch_scoped.
   by smt().
 qed.
+
+lemma f4_c1_e2_e3_rejects_unobserved_epoch
+    (exposure recovery honest ch : f4_fresh_event) :
+  exposure.`ff_kind = f4_kind_corrupt =>
+  exposure.`ff_index < recovery.`ff_index =>
+  recovery.`ff_index < honest.`ff_index =>
+  honest.`ff_index < ch.`ff_index =>
+  recovery.`ff_kind = f4_kind_internal_commit =>
+  honest.`ff_kind = f4_kind_internal_commit =>
+  recovery.`ff_group = ch.`ff_group =>
+  honest.`ff_group = ch.`ff_group =>
+  ch.`ff_epoch_after <> honest.`ff_epoch_after =>
+  ch.`ff_epoch_after <> recovery.`ff_epoch_after =>
+  !f4_successor_epoch_scoped [exposure; recovery; honest] ch.
+proof.
+  move=> hekind he01 he12 he23 hrkind hkind hrgroup hgroup
+    hne_honest hne_recovery.
+  rewrite /f4_successor_epoch_scoped /f4_latest_epoch_matches
+    /f4_epoch_transition /=.
+  by smt().
+qed.
