@@ -18,6 +18,10 @@ require import F4_External_FreshQ_Criterion.
    Crucially, an unrelated member's own Commit and an External Commit cannot
    prove recovery of an uncompromised leaf key merely by advancing epochs.
 
+   The exposed member is the committer of its own recovery update. Its
+   retained own-path certificate is distinct from a peer's recipient-path
+   decryption. CatchUp must not manufacture the former.
+
    Fresh randomness, member identity and native acceptance are STILL
    formal-event assertions awaiting Rust/OpenMLS refinement and QPT proof.
    No abstract Boolean here is claimed to be an authenticated source fact.
@@ -33,7 +37,7 @@ op f4_native_recovery_candidate
   update.`ff_index < ch.`ff_index /\
   update.`ff_accepted /\ update.`ff_authenticated /\
   update.`ff_full_update_path /\ update.`ff_fresh_update_path /\
-  update.`ff_target_is_recipient /\
+  update.`ff_committer_own_path_verified /\
   ! has (fun e => f4_is_exposure_event e /\
                  e.`ff_group = exposure.`ff_group /\
                  e.`ff_member = exposure.`ff_member /\
@@ -88,6 +92,18 @@ lemma f4_unrelated_member_commit_cannot_recover_exposure
     (e update ch : f4_fresh_event) :
   update.`ff_committer <> e.`ff_member =>
   ! f4_native_recovery_candidate tr e update ch.
+proof.
+  rewrite /f4_native_recovery_candidate.
+  by smt().
+qed.
+
+(* A peer CatchUp may decrypt an UpdatePath, but it cannot supply the
+   committer's retained own-path certificate for the exposed member. *)
+lemma f4_peer_recipient_does_not_certify_own_recovery
+    (tr : f4_fresh_event list)
+    (e update ch : f4_fresh_event) :
+  !update.`ff_committer_own_path_verified =>
+  !f4_native_recovery_candidate tr e update ch.
 proof.
   rewrite /f4_native_recovery_candidate.
   by smt().

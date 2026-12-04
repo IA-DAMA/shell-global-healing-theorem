@@ -32,6 +32,7 @@ op f4_successful_disclosure_to_fresh_event
      ff_authenticated = false;
      ff_full_update_path = false;
      ff_fresh_update_path = false;
+     ff_committer_own_path_verified = false;
      ff_target_is_recipient = false |}.
 
 lemma f4_successful_exposure_projected_as_exposure

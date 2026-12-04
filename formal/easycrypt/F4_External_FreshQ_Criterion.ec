@@ -4,7 +4,8 @@ require import AllCore Int List.
 
    This is a conservative trace criterion, not a refinement proof for
    OpenMLS/Product. In particular, ff_authenticated, ff_accepted,
-   ff_fresh_update_path and ff_target_is_recipient must be derived from
+   ff_fresh_update_path, ff_committer_own_path_verified and
+   ff_target_is_recipient must be derived from
    authenticated native events and the TreeKEM path, not supplied by an
    untrusted backend. The draft deliberately refuses to infer healing from
    an epoch counter, External Commit, Welcome or resync installation.
@@ -44,6 +45,7 @@ type f4_fresh_event = {
   ff_authenticated : bool;
   ff_full_update_path : bool;
   ff_fresh_update_path : bool;
+  ff_committer_own_path_verified : bool;
   ff_target_is_recipient : bool;
 }.
 

@@ -5,8 +5,10 @@ require import F4_Groupwide_Taint_Recovery_Criterion.
 (* Successor admission rule for the selected two-member C1 -> E2 -> E3 -> Q3
    trace. The older candidate accepts a later clean committer but can miss
    the still-compromised recipient's decryption route. The groupwide rule
-   requires that the exposed member first updates its own path. Both must
-   hold. This file proves only event-level eligibility. Native derivation of
+   requires that the exposed member first updates its own path, certified
+   by the committer's retained pending-path state. The later honest update
+   requires the exposed member's recipient-path decryption. Both must hold.
+   This file proves only event-level eligibility. Native derivation of
    fresh entropy and recipient status, complete retained-copy coverage, and
    the QPT real-or-random bound remain separate obligations. *)
 
@@ -70,7 +72,7 @@ lemma f4_c1_e2_e3_admits_successor_challenge
   recovery.`ff_committer = exposure.`ff_member =>
   recovery.`ff_accepted => recovery.`ff_authenticated =>
   recovery.`ff_full_update_path => recovery.`ff_fresh_update_path =>
-  recovery.`ff_target_is_recipient =>
+  recovery.`ff_committer_own_path_verified =>
   honest.`ff_kind = f4_kind_internal_commit =>
   honest.`ff_group = ch.`ff_group =>
   honest.`ff_committer <> exposure.`ff_member =>

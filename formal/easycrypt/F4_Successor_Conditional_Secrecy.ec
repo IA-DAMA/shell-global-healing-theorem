@@ -7,7 +7,8 @@ require import F4_External_FreshQ_Criterion.
    existing quantitative L6 composition. Its adjacent-world inequalities are
    explicit premises: the native Product trace does not establish them merely
    by executing E2 and E3. In particular, ff_fresh_update_path and
-   ff_target_is_recipient are still source-to-model/secret-source obligations.
+   ff_committer_own_path_verified and ff_target_is_recipient are still
+   source-to-model/secret-source obligations.
    The conjunctive conclusion does not itself identify P.real with the
    selected native Q3 exporter: that game correspondence is an open premise.
    The archive view vetoes a matching retained-root/future-archive route;
@@ -42,7 +43,7 @@ lemma f4_c1_e2_e3_conditional_successor_secrecy
   recovery.`ff_committer = exposure.`ff_member =>
   recovery.`ff_accepted => recovery.`ff_authenticated =>
   recovery.`ff_full_update_path => recovery.`ff_fresh_update_path =>
-  recovery.`ff_target_is_recipient =>
+  recovery.`ff_committer_own_path_verified =>
   honest.`ff_kind = f4_kind_internal_commit =>
   honest.`ff_group = ch.`ff_group =>
   honest.`ff_committer <> exposure.`ff_member =>
