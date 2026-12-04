@@ -49,7 +49,7 @@ lemma f4_recovery_archive_route_vetoes_successor
     (v : f4_recovery_archive_view) :
   f4_recovery_archive_reaches_selected v ch =>
   !f4_successor_freshq_with_recovery trace ch v.
-proof. by rewrite /f4_successor_freshq_with_recovery; smt(). qed.
+proof. move=> hroute; by rewrite /f4_successor_freshq_with_recovery hroute. qed.
 
 lemma f4_c1_e2_e3_admits_successor_challenge
     (exposure recovery honest ch : f4_fresh_event) :

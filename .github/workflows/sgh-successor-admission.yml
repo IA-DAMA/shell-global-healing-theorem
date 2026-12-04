@@ -53,7 +53,9 @@ jobs:
             opam pin add easycrypt https://github.com/EasyCrypt/easycrypt.git#884dad7a44f72e358900ad15c38edbf1760a73e8 -y --assume-depexts
             opam install easycrypt -y --assume-depexts
           fi
+          easycrypt why3config
           easycrypt config
+          easycrypt config 2>&1 | grep -E 'known provers:.*Z3'
 
       - name: Save pinned prover environment
         if: steps.opam-cache.outputs.cache-hit != 'true'
