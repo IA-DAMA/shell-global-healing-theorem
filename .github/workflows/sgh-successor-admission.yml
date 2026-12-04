@@ -1,0 +1,70 @@
+name: SGH successor admission proof
+
+on:
+  push:
+    branches:
+      - codex/sgh-successor-admission-20261203
+    paths:
+      - formal/easycrypt/F4_Successor_Admission.ec
+      - .github/workflows/sgh-successor-admission.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  easycrypt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout exact proof revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Install pinned EasyCrypt dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sudo apt-get update
+          sudo apt-get install -y opam libgmp-dev libmpfr-dev pkg-config zlib1g-dev libpcre2-dev z3
+
+      - name: Restore pinned prover environment
+        id: opam-cache
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.opam
+          key: shell-easycrypt-${{ runner.os }}-ocaml-4.14.2-884dad7a44f72e358900ad15c38edbf1760a73e8
+
+      - name: Install pinned prover
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ ! -f "$HOME/.opam/config" ]; then opam init --disable-sandboxing -y; fi
+          if ! opam switch list --short | grep -Fxq shell-easycrypt; then
+            opam switch create shell-easycrypt ocaml-base-compiler.4.14.2 -y
+          fi
+          eval "$(opam env --switch=shell-easycrypt)"
+          opam option depext=false
+          if ! opam list --installed --short | grep -Fxq easycrypt; then
+            opam pin add easycrypt https://github.com/EasyCrypt/easycrypt.git#884dad7a44f72e358900ad15c38edbf1760a73e8 -y --assume-depexts
+            opam install easycrypt -y --assume-depexts
+          fi
+          easycrypt config
+
+      - name: Save pinned prover environment
+        if: steps.opam-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.opam
+          key: shell-easycrypt-${{ runner.os }}-ocaml-4.14.2-884dad7a44f72e358900ad15c38edbf1760a73e8
+
+      - name: Check successor admission lemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          eval "$(opam env --switch=shell-easycrypt)"
+          cd formal/easycrypt
+          test -s F4_Successor_Admission.ec
+          easycrypt F4_Successor_Admission.ec
