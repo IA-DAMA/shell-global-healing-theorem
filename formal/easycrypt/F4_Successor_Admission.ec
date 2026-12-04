@@ -15,6 +15,42 @@ op f4_successor_freshq
   f4_freshq_candidate trace ch /\
   f4_strict_freshq_candidate trace ch.
 
+(* The source-to-model meaning of each field is a separate refinement
+   obligation. A retained recovery root alone is insufficient: the
+   adversary must also obtain the target archive and an exact exporter
+   route from it. The selected native tests exercise the latter route in
+   isolation, not an actual adversary's possession of the former two. *)
+type f4_recovery_archive_view = {
+  ra_root_retained : bool;
+  ra_capsule_and_blocks_available : bool;
+  ra_capsule_opens_to_custody : bool;
+  ra_snapshot_opens_selected_exporter : bool;
+  ra_group : int;
+  ra_epoch : int;
+}.
+
+op f4_recovery_archive_reaches_selected
+    (v : f4_recovery_archive_view) (ch : f4_fresh_event) : bool =
+  v.`ra_root_retained /\
+  v.`ra_capsule_and_blocks_available /\
+  v.`ra_capsule_opens_to_custody /\
+  v.`ra_snapshot_opens_selected_exporter /\
+  v.`ra_group = ch.`ff_group /\
+  v.`ra_epoch = ch.`ff_epoch_after.
+
+op f4_successor_freshq_with_recovery
+    (trace : f4_fresh_event list) (ch : f4_fresh_event)
+    (v : f4_recovery_archive_view) : bool =
+  f4_successor_freshq trace ch /\
+  !f4_recovery_archive_reaches_selected v ch.
+
+lemma f4_recovery_archive_route_vetoes_successor
+    (trace : f4_fresh_event list) (ch : f4_fresh_event)
+    (v : f4_recovery_archive_view) :
+  f4_recovery_archive_reaches_selected v ch =>
+  !f4_successor_freshq_with_recovery trace ch v.
+proof. by rewrite /f4_successor_freshq_with_recovery; smt(). qed.
+
 lemma f4_c1_e2_e3_admits_successor_challenge
     (exposure recovery honest ch : f4_fresh_event) :
   exposure.`ff_kind = f4_kind_corrupt =>

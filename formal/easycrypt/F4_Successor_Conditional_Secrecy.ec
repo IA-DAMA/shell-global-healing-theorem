@@ -10,6 +10,9 @@ require import F4_External_FreshQ_Criterion.
    ff_target_is_recipient are still source-to-model/secret-source obligations.
    The conjunctive conclusion does not itself identify P.real with the
    selected native Q3 exporter: that game correspondence is an open premise.
+   The archive view vetoes a matching retained-root/future-archive route;
+   proving that its fields match the Product execution, or that the route
+   probability is negligible, remains a separate native-to-game obligation.
    The frozen v1.0 challenger is unchanged and still rejects all challenges
    following a successful disclosure. *)
 
@@ -19,6 +22,7 @@ lemma f4_c1_e2_e3_conditional_successor_secrecy
     (E <: L5Exporter{-P,-G,-H})
     (A <: L5QPTAdversary{-P,-G,-H,-E})
     (exposure recovery honest ch : f4_fresh_event)
+    (archive : f4_recovery_archive_view)
     (aux0 : l5_qaux) covered refined serviced
     eps_gen eps_hmac eps_exporter eps_ref bad_cc eps_svc eps_env &m :
   exposure.`ff_kind = f4_kind_corrupt =>
@@ -47,6 +51,7 @@ lemma f4_c1_e2_e3_conditional_successor_secrecy
   honest.`ff_full_update_path => honest.`ff_fresh_update_path =>
   honest.`ff_target_is_recipient =>
   ch.`ff_kind = f4_kind_challenge =>
+  !f4_recovery_archive_reaches_selected archive ch =>
   `|Pr[P.real(aux0) @ &m : res] - covered| <= bad_cc =>
   `|covered - refined| <= eps_ref =>
   serviced = Pr[L5G0(G,H,E,A).main(aux0) @ &m : res] =>
@@ -59,7 +64,7 @@ lemma f4_c1_e2_e3_conditional_successor_secrecy
     Pr[L5ExporterIdeal(G,H,E,A).main(aux0) @ &m : res]| <= eps_exporter =>
   `|Pr[L5G3(G,H,E,A).main(aux0) @ &m : res] -
     Pr[P.ideal(aux0) @ &m : res]| <= eps_env =>
-  f4_successor_freshq [exposure; recovery; honest] ch /\
+  f4_successor_freshq_with_recovery [exposure; recovery; honest] ch archive /\
   `|Pr[P.real(aux0) @ &m : res] - Pr[P.ideal(aux0) @ &m : res]| <=
     l6_global_bound
       (l5_qpt_classical_bound eps_gen eps_hmac eps_exporter)
@@ -69,9 +74,11 @@ proof.
     hepoch01 hepoch2 hepoch23 hepoch_inc hepochq
     hrkind hrgroup hrmember hracc hrauth hrpath hrfresh hrrecipient
     hkind3 hgroup3 hother hacc3 hauth3 hepoch3 hpath3 hfresh3
-    hrecipient3 hchallenge hcc href hserviced hsvc hgen hhmac hexporter henv.
+    hrecipient3 hchallenge harchive hcc href hserviced hsvc hgen hhmac hexporter henv.
   split.
-  + exact (f4_c1_e2_e3_admits_successor_challenge
+  + rewrite /f4_successor_freshq_with_recovery.
+    split; last exact harchive.
+    exact (f4_c1_e2_e3_admits_successor_challenge
       exposure recovery honest ch hkind hactive hgroup hsecret h01 h12 h23
       hepoch01 hepoch2 hepoch23 hepoch_inc hepochq
       hrkind hrgroup hrmember hracc hrauth hrpath hrfresh hrrecipient
