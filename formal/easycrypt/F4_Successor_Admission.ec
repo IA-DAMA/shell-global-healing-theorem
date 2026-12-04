@@ -24,6 +24,11 @@ lemma f4_c1_e2_e3_admits_successor_challenge
   exposure.`ff_index < recovery.`ff_index =>
   recovery.`ff_index < honest.`ff_index =>
   honest.`ff_index < ch.`ff_index =>
+  recovery.`ff_epoch_before = exposure.`ff_epoch_after =>
+  recovery.`ff_epoch_after = recovery.`ff_epoch_before + 1 =>
+  honest.`ff_epoch_before = recovery.`ff_epoch_after =>
+  honest.`ff_epoch_after = honest.`ff_epoch_before + 1 =>
+  ch.`ff_epoch_after = honest.`ff_epoch_after =>
   recovery.`ff_kind = f4_kind_internal_commit =>
   recovery.`ff_group = ch.`ff_group =>
   recovery.`ff_committer = exposure.`ff_member =>
@@ -41,6 +46,7 @@ lemma f4_c1_e2_e3_admits_successor_challenge
   f4_successor_freshq [exposure; recovery; honest] ch.
 proof.
   move=> hkind hactive hgroup hsecret h01 h12 h23
+    hepoch01 hepoch2 hepoch23 hepoch_inc hepochq
     hrkind hrgroup hrmember hracc hrauth hrpath hrfresh hrrecipient
     hkind3 hgroup3 hother hacc3 hauth3 hepoch3 hpath3 hfresh3
     hrecipient3 hchallenge.

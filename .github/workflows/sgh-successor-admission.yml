@@ -6,6 +6,7 @@ on:
       - codex/sgh-successor-admission-20261203
     paths:
       - formal/easycrypt/F4_Successor_Admission.ec
+      - formal/easycrypt/F4_Successor_Conditional_Secrecy.ec
       - .github/workflows/sgh-successor-admission.yml
   workflow_dispatch:
 
@@ -68,3 +69,4 @@ jobs:
           cd formal/easycrypt
           test -s F4_Successor_Admission.ec
           easycrypt F4_Successor_Admission.ec
+          easycrypt F4_Successor_Conditional_Secrecy.ec
