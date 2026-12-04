@@ -98,6 +98,61 @@ proof.
   by smt().
 qed.
 
+(* The selected native witness records BOTH a successful E1 exporter Reveal
+   and an E1 full-state Corrupt before the exposed member's E2 own update.
+   Each disclosure must be recovered; projecting only Corrupt would erase an
+   actual adversarial capability from the challenge chronology. *)
+lemma f4_c1_reveal_corrupt_e2_e3_admits_successor_challenge
+    (reveal exposure recovery honest ch : f4_fresh_event) :
+  reveal.`ff_kind = f4_kind_reveal =>
+  exposure.`ff_kind = f4_kind_corrupt =>
+  reveal.`ff_member_active => exposure.`ff_member_active =>
+  reveal.`ff_member = exposure.`ff_member =>
+  reveal.`ff_group = exposure.`ff_group =>
+  reveal.`ff_secret_kind = exposure.`ff_secret_kind =>
+  exposure.`ff_group = ch.`ff_group =>
+  exposure.`ff_secret_kind = ch.`ff_secret_kind =>
+  reveal.`ff_index < exposure.`ff_index =>
+  exposure.`ff_index < recovery.`ff_index =>
+  recovery.`ff_index < honest.`ff_index =>
+  honest.`ff_index < ch.`ff_index =>
+  recovery.`ff_epoch_before = exposure.`ff_epoch_after =>
+  recovery.`ff_epoch_after = recovery.`ff_epoch_before + 1 =>
+  honest.`ff_epoch_before = recovery.`ff_epoch_after =>
+  honest.`ff_epoch_after = honest.`ff_epoch_before + 1 =>
+  ch.`ff_epoch_after = honest.`ff_epoch_after =>
+  recovery.`ff_kind = f4_kind_internal_commit =>
+  recovery.`ff_group = ch.`ff_group =>
+  recovery.`ff_committer = exposure.`ff_member =>
+  recovery.`ff_accepted => recovery.`ff_authenticated =>
+  recovery.`ff_full_update_path => recovery.`ff_fresh_update_path =>
+  recovery.`ff_committer_own_path_verified =>
+  honest.`ff_kind = f4_kind_internal_commit =>
+  honest.`ff_group = ch.`ff_group =>
+  honest.`ff_committer <> exposure.`ff_member =>
+  honest.`ff_accepted => honest.`ff_authenticated =>
+  honest.`ff_epoch_before < honest.`ff_epoch_after =>
+  honest.`ff_full_update_path => honest.`ff_fresh_update_path =>
+  honest.`ff_target_is_recipient =>
+  ch.`ff_kind = f4_kind_challenge =>
+  f4_successor_freshq [reveal; exposure; recovery; honest] ch.
+proof.
+  move=> hrev hcor hrevactive hcoractive hmember hgroup hclass
+    hchgroup hchclass hrevcor hcorrec hrec_hon hhonch
+    hepoch01 hepoch2 hepoch23 hepoch_inc hepochq
+    hrkind hrgroup hrmember hracc hrauth hrpath hrfresh hrown
+    hkind3 hgroup3 hother hacc3 hauth3 hepoch3 hpath3 hfresh3
+    hrecipient3 hchallenge.
+  rewrite /f4_successor_freshq /f4_freshq_candidate
+    /f4_healed_since_last_exposure /f4_internal_heal_witness
+    /f4_committer_unexposed_before
+    /f4_exposure_after_commit_before_challenge
+    /f4_strict_freshq_candidate /f4_unhealed_native_exposure
+    /f4_exposure_has_native_recovery /f4_native_recovery_candidate
+    /f4_relevant_exposure /f4_is_exposure_event /=.
+  by smt().
+qed.
+
 (* The same event list does not become eligible merely because E3 was
    accepted: a successful target-class disclosure after E3 needs another
    qualifying recovery. This is a structural veto, not a secrecy theorem. *)
